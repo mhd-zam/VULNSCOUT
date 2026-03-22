@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /scans/
+Disallow: /api/
+Disallow: /profile/
+
+Sitemap: https://vulnscout.app/sitemap.xml

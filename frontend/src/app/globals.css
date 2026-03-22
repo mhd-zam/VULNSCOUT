@@ -1,0 +1,448 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Brutalist Design Tokens ────────────────────────────────── */
+:root {
+  --vs-bg:             #0a0a0a;
+  --vs-surface:        #131313;
+  --vs-surface-2:      #201f1f;
+  --vs-surface-high:   #2a2a2a;
+  --vs-surface-highest:#353534;
+  --vs-card:           #201f1f;
+  --vs-border:         rgba(255,255,255,0.2);
+  --vs-border-strong:  rgba(255,255,255,0.3);
+  --vs-border-accent:  rgba(0,255,65,0.3);
+
+  --vs-accent:         #00FF41;
+  --vs-accent-hover:   #33FF6B;
+  --vs-accent-dim:     rgba(0,255,65,0.06);
+  --vs-accent-glow:    rgba(0,255,65,0.12);
+
+  --vs-gradient-accent: linear-gradient(135deg, #00FF41 0%, #00CC33 100%);
+
+  --vs-text:           #e5e2e1;
+  --vs-text-2:         #b9ccb2;
+  --vs-text-3:         #84967e;
+
+  /* Severity */
+  --vs-critical:       #FF3333;
+  --vs-critical-dim:   rgba(255,51,51,0.08);
+  --vs-high:           #FF8C00;
+  --vs-high-dim:       rgba(255,140,0,0.08);
+  --vs-medium:         #FFD700;
+  --vs-medium-dim:     rgba(255,215,0,0.08);
+  --vs-low:            #4A9EFF;
+  --vs-low-dim:        rgba(74,158,255,0.08);
+  --vs-info:           #666666;
+  --vs-info-dim:       rgba(102,102,102,0.08);
+
+  /* Success */
+  --vs-success:        #00FF41;
+  --vs-success-dim:    rgba(0,255,65,0.08);
+
+  --radius: 0px;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+body {
+  background-color: var(--vs-bg);
+  color: var(--vs-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+code, pre, kbd, samp {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(0,255,65,0.25);
+  color: var(--vs-text);
+}
+
+/* ─── Brutalist Utilities ────────────────────────────────────── */
+.brutalist-border {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Utilities ──────────────────────────────────────────────── */
+@layer utilities {
+  /* Font families */
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Card Surfaces ── */
+  .glass {
+    background: var(--vs-bg);
+    border: 1px solid var(--vs-border);
+  }
+
+  .glass-strong {
+    background: var(--vs-bg);
+    border: 1px solid var(--vs-border-strong);
+  }
+
+  .card-elevated {
+    background: var(--vs-card);
+    border: 1px solid var(--vs-border);
+  }
+
+  .card-hover {
+    transition: background-color 0.1s ease;
+  }
+  .card-hover:hover {
+    background-color: var(--vs-surface-high);
+  }
+
+  /* ── Glow Effects ── */
+  .glow-accent-sm {
+    box-shadow: 0 0 12px rgba(0,255,65,0.08);
+  }
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(0,255,65,0.12);
+  }
+  .glow-critical {
+    box-shadow: 0 0 12px rgba(255,51,51,0.08);
+  }
+
+  /* ── Hover Utilities ── */
+  .hover-lift {
+    transition: transform 0.15s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-1px);
+  }
+
+  .hover-row {
+    transition: background-color 0.1s ease;
+  }
+  .hover-row:hover {
+    background-color: rgba(255,255,255,0.02);
+  }
+
+  .hover-text {
+    transition: color 0.1s ease;
+    color: var(--vs-text-3);
+  }
+  .hover-text:hover {
+    color: var(--vs-text);
+  }
+
+  .hover-accent {
+    transition: color 0.1s ease;
+  }
+  .hover-accent:hover {
+    color: var(--vs-accent);
+  }
+
+  .hover-bg {
+    transition: background-color 0.1s ease;
+  }
+  .hover-bg:hover {
+    background-color: rgba(255,255,255,0.04);
+  }
+
+  .hover-border {
+    transition: border-color 0.15s ease;
+  }
+  .hover-border:hover {
+    border-color: var(--vs-border-strong);
+  }
+
+  .hover-danger {
+    transition: color 0.1s ease, background-color 0.1s ease;
+  }
+  .hover-danger:hover {
+    color: #FF3333;
+    background-color: rgba(255,51,51,0.06);
+  }
+
+  /* Dark card */
+  .card {
+    background-color: var(--vs-card);
+    border: 1px solid var(--vs-border);
+  }
+
+  /* Inputs — Brutalist style */
+  .input-dark {
+    background-color: var(--vs-bg);
+    border: 1px solid var(--vs-border);
+    color: var(--vs-text);
+    padding: 0.625rem 0.875rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.85rem;
+  }
+
+  .input-dark:focus {
+    border-color: var(--vs-accent);
+  }
+
+  .input-dark::placeholder {
+    color: var(--vs-text-3);
+    font-size: 0.8rem;
+  }
+
+  /* ── Primary accent button — Brutalist green ── */
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #00FF41;
+    color: #002203;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.7rem 1.4rem;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  .btn-accent:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .btn-accent:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* ── Ghost / Outline button ── */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: white;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    border-color: white;
+  }
+
+  .btn-ghost:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  /* ── Outline accent button ── */
+  .btn-outline-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--vs-accent);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--vs-border-accent);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .btn-outline-accent:hover:not(:disabled) {
+    background: var(--vs-accent-dim);
+  }
+}
+
+/* ─── Severity Badges — Brutalist ────────────────────────────── */
+.badge-critical {
+  background-color: transparent;
+  color: var(--vs-critical);
+  border: 1px solid var(--vs-critical);
+  padding: 0.15em 0.55em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-high {
+  background-color: transparent;
+  color: var(--vs-high);
+  border: 1px solid var(--vs-high);
+  padding: 0.15em 0.55em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-medium {
+  background-color: transparent;
+  color: var(--vs-medium);
+  border: 1px solid var(--vs-medium);
+  padding: 0.15em 0.55em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-low {
+  background-color: transparent;
+  color: var(--vs-low);
+  border: 1px solid var(--vs-low);
+  padding: 0.15em 0.55em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-info {
+  background-color: transparent;
+  color: var(--vs-info);
+  border: 1px solid var(--vs-info);
+  padding: 0.15em 0.55em;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ─── Spinner ────────────────────────────────────────────────── */
+.spinner {
+  border: 2px solid rgba(255,255,255,0.1);
+  border-top-color: var(--vs-accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Prose Dark ─────────────────────────────────────────────── */
+.prose-dark {
+  color: #b9ccb2;
+  line-height: 1.75;
+  font-family: 'Inter', sans-serif;
+}
+
+.prose-dark strong {
+  color: var(--vs-text);
+  font-weight: 600;
+}
+
+.prose-dark code {
+  background-color: var(--vs-surface-2);
+  color: var(--vs-accent);
+  padding: 0.15em 0.45em;
+  font-size: 0.85em;
+  font-family: 'JetBrains Mono', monospace;
+  border: 1px solid var(--vs-border);
+}
+
+.prose-dark pre {
+  background-color: var(--vs-bg);
+  border: 1px solid var(--vs-border);
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.prose-dark pre code {
+  background: transparent;
+  padding: 0;
+  color: #ccc;
+  border: none;
+}
+
+/* ─── Animations ─────────────────────────────────────────────── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease both;
+}
